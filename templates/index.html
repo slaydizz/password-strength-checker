@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Analyzer</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="shield">◇</div>
+
+        <p class="top-label">PASSWORD STRENGTH ANALYSIS</p>
+
+        <h1>Password Analyzer</h1>
+
+        <p class="subtitle">
+            Check how secure your password is.
+            Strengthen your digital security.
+        </p>
+    </header>
+
+
+    <!-- LEFT PANEL: PASSWORD ANALYZER -->
+
+    <section class="panel">
+
+        <p class="section-label">01 / PASSWORD ANALYSIS</p>
+
+        <label class="field-label">ENTER YOUR PASSWORD</label>
+
+        <div class="input-box">
+            <input type="password"
+                   id="password"
+                   placeholder="Enter your password">
+
+            <button onclick="togglePassword()" id="toggle">
+                Show
+            </button>
+        </div>
+
+        <button class="check-btn" onclick="checkPassword()">
+            Analyze Password →
+        </button>
+
+        <div class="result-section">
+
+            <div class="result-heading">
+                <span>SECURITY LEVEL</span>
+                <span id="percentage"></span>
+            </div>
+
+            <div class="meter">
+                <div id="strength-bar"></div>
+            </div>
+
+            <h2 id="strength">Awaiting Analysis</h2>
+
+            <div id="warnings"></div>
+
+            <div id="suggestions"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT PANEL: PASSWORD GENERATOR -->
+
+    <section class="panel">
+
+        <p class="section-label">02 / PASSWORD GENERATOR</p>
+
+        <h2 class="panel-heading">
+            Create a memorable password
+        </h2>
+
+        <p class="panel-description">
+            Enter a word you can remember.
+            We'll transform it using random numbers and symbols.
+        </p>
+
+        <label class="field-label">YOUR FAVOURITE WORD</label>
+
+        <input type="text"
+               id="keyword"
+               placeholder="e.g. Moonlight">
+
+        <button class="generate-btn" onclick="generatePassword()">
+            Generate My Password →
+        </button>
+
+        <div id="generated"></div>
+
+        <button id="copy-btn"
+                onclick="copyPassword()"
+                hidden>
+            Copy Password
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        ◇ &nbsp; PRIVACY FIRST &nbsp; · &nbsp; YOUR PASSWORD IS NOT STORED
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
